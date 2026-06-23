@@ -1,244 +1,375 @@
-## BlueHire – Job Portal for Blue-Collar Workers
+# BlueHire – AI-Powered Job Portal for Blue-Collar Workers
 
-BlueHire is a Flask-based web app that connects blue-collar workers with employers.  
-It supports email/password and mobile OTP authentication, worker/employer/admin dashboards, job posting and search, basic notifications, and simple multilingual voice help (English/Hindi).
+## Overview
+
+BlueHire is an intelligent workforce management platform designed to connect blue-collar workers with employers through a modern digital ecosystem. The platform simplifies recruitment, workforce discovery, and resource sharing by integrating Artificial Intelligence, job management, and equipment rental services into a single application.
+
+The system enables workers to create professional profiles, search and apply for jobs, while employers can post vacancies, discover skilled workers, receive AI-powered recommendations, and manage hiring activities efficiently.
+
+---
+## Screenshots
+
+### Homepage
+
+![Homepage](screenshots/Homepage.png)
+
+### AI Chatbot Assistant
+
+![AI Chatbot](screenshots/AI_chatbot.png)
+
+### AI Worker Recommendation System
+
+![AI Recommendation](screenshots/AI_Recommendation.png)
+
+### Employer Dashboard
+
+![Employer Dashboard](screenshots/Employer_dashboard.png)
+
+### Worker Dashboard
+
+![Worker Dashboard](screenshots/Worker_dashboard.png)
+
+### Tool Rental System
+
+![Tool Rental](screenshots/Tools_rental.png)
 
 ---
 
-### 1. Features Overview
+## Key Features
 
-- **Authentication**
-  - Email + password login/registration.
-  - Mobile number OTP login flow (demo: OTP shown on screen instead of SMS).
-  - Role-based dashboards: **worker**, **employer**, **admin**.
+### User Authentication & Access Control
 
-- **Workers**
-  - Create/update **work profile** (skills, experience, preferred location).
-  - Browse and **search jobs** by skill, category, and location.
-  - Apply to jobs and track applications.
-
-- **Employers**
-  - Manage **company profile**.
-  - **Post jobs** with category, city, skills, salary range.
-  - View applications per job.
-
-- **Admin**
-  - Simple overview dashboard for counts of users, jobs, applications.
-
-- **UX & Accessibility**
-  - Mobile-first, responsive layout using **Bootstrap 5**.
-  - **Material Icons** and card-based UI for low-literacy friendliness.
-  - **Voice Help** via browser Speech Synthesis API (EN + HI).
-
-- **Tech**
-  - Flask 3, Flask-SQLAlchemy, Flask-Login.
-  - SQLite database (`bluehire.db`).
+* Secure User Registration and Login
+* Mobile OTP Authentication
+* Password Encryption
+* Role-Based Access Control
+* Worker, Employer, and Admin Portals
 
 ---
 
-### 2. Prerequisites
+### Worker Management
 
-- **Python** 3.10+ (recommended).
-- **pip** and **virtualenv** (or `python -m venv`).
-- Git (optional, for pushing to GitHub).
+Workers can:
+
+* Create and update professional profiles
+* Add skills and experience
+* Specify preferred work locations
+* Browse available jobs
+* Search jobs using filters
+* Apply for jobs
+* Track application history
 
 ---
 
-### 3. Project Structure (High-Level)
+### Employer Management
+
+Employers can:
+
+* Create company profiles
+* Post and manage jobs
+* Review applications
+* Discover skilled workers
+* Receive AI-based worker recommendations
+* Manage hiring activities
+
+---
+
+### AI-Based Worker Recommendation System
+
+BlueHire incorporates a machine learning-based recommendation engine that matches workers with employer requirements.
+
+#### Technologies Used
+
+* Scikit-Learn
+* TF-IDF Vectorization
+* Cosine Similarity
+
+#### Functionality
+
+* Analyzes worker skills and job requirements
+* Calculates similarity scores
+* Recommends suitable workers
+* Improves recruitment efficiency
+
+---
+
+### AI Chatbot Assistant
+
+The platform includes an integrated AI assistant designed to support users.
+
+#### Capabilities
+
+* Platform guidance
+* Job search assistance
+* Worker discovery assistance
+* Tool rental assistance
+* User support and navigation
+
+#### Technologies
+
+* Python
+* Hugging Face API Integration
+* Natural Language Processing Concepts
+
+---
+
+### Tool Rental System
+
+BlueHire extends beyond recruitment by providing a dedicated equipment rental module.
+
+#### Features
+
+* Tool listing and management
+* Tool availability tracking
+* Equipment rental requests
+* Rental duration management
+
+#### Supported Equipment
+
+* Electrical Tools
+* Plumbing Equipment
+* Construction Tools
+* Welding Equipment
+* Industrial Machinery
+
+---
+
+### Job Management System
+
+* Job Posting
+* Job Search
+* Skill-Based Filtering
+* Location-Based Filtering
+* Application Tracking
+* Recruitment Workflow Management
+
+---
+
+### Voice Assistance
+
+To improve accessibility for users:
+
+* English Voice Support
+* Hindi Voice Support
+* Browser Speech Synthesis Integration
+* Simple User Guidance
+
+---
+
+### Admin Dashboard
+
+Administrators can:
+
+* Monitor platform activity
+* Manage users
+* Manage jobs
+* View application statistics
+* Track system usage
+
+---
+
+## System Architecture
+
+```text
+Users
+│
+├── Workers
+├── Employers
+└── Administrators
+      │
+      ▼
+Frontend (HTML, CSS, Bootstrap, JavaScript)
+      │
+      ▼
+Flask Application Layer
+      │
+      ├── Authentication Module
+      ├── Worker Module
+      ├── Employer Module
+      ├── Admin Module
+      ├── Tool Rental Module
+      ├── AI Recommendation Engine
+      └── AI Chatbot Assistant
+      │
+      ▼
+SQLite Database
+```
+
+---
+
+## Technology Stack
+
+### Frontend
+
+* HTML5
+* CSS3
+* Bootstrap 5
+* JavaScript
+* Material Icons
+
+### Backend
+
+* Python
+* Flask
+* Flask-Login
+* Flask-SQLAlchemy
+
+### Database
+
+* SQLite
+
+### Machine Learning & AI
+
+* Scikit-Learn
+* TF-IDF Vectorizer
+* Cosine Similarity
+* Hugging Face Integration
+
+---
+
+## Project Structure
 
 ```text
 BlueHire/
-  app.py                # Flask entrypoint using app factory
-  requirements.txt      # Python dependencies
-  bluehire/
-    __init__.py         # create_app, db, login_manager, CLI commands
-    models.py           # User, EmployerProfile, WorkerProfile, Job, Application, OTP
-    auth/               # auth blueprint (login, register, OTP)
-    main/               # main blueprint (home, search)
-    employer/           # employer dashboard & job management
-    worker/             # worker dashboard, profile, job actions
-    admin/              # admin dashboard
-    templates/          # Jinja2 templates (Bootstrap + Material UI)
-    static/
-      css/style.css     # light custom overrides on top of Bootstrap
-      js/voice.js       # language + voice-help helper
+│
+├── app.py
+├── requirements.txt
+│
+├── bluehire/
+│   ├── auth/
+│   ├── worker/
+│   ├── employer/
+│   ├── admin/
+│   ├── ai/
+│   │   └── assistant.py
+│   ├── models.py
+│   ├── templates/
+│   ├── static/
+│   └── __init__.py
+│
+├── instance/
+│   └── bluehire.db
+│
+└── README.md
 ```
 
 ---
 
-### 4. Local Setup (End-to-End)
+## Installation
 
-#### 4.1. Clone the repository
+### Clone Repository
 
 ```bash
-git clone https://github.com/ikshitiz/BlueHire.git
+git clone https://github.com/YOUR_USERNAME/BlueHire.git
 cd BlueHire
 ```
 
-> If you are using SSH, adjust URL accordingly.
-
-#### 4.2. Create & activate virtual environment
-
-**macOS / Linux:**
+### Create Virtual Environment
 
 ```bash
 python -m venv venv
+```
+
+#### Windows
+
+```bash
+venv\Scripts\activate
+```
+
+#### Linux/macOS
+
+```bash
 source venv/bin/activate
 ```
 
-**Windows (PowerShell):**
+### Install Dependencies
 
 ```bash
-python -m venv venv
-venv\Scripts\Activate.ps1
-```
-
-#### 4.3. Install dependencies
-
-```bash
-pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-#### 4.4. Configure environment (optional)
-
-By default, the app uses:
-
-- `SECRET_KEY="change-this-secret-key"`
-- `SQLALCHEMY_DATABASE_URI="sqlite:///bluehire.db"`
-
-For local development this is fine.  
-For production, override via environment variables or an `instance` config.
-
 ---
 
-### 5. Running the App
-
-You can run via **Flask CLI** or directly with Python.
-
-#### Option A – Flask CLI (recommended)
-
-From the project root:
-
-```bash
-export FLASK_APP=app.py        # macOS / Linux
-# set FLASK_APP=app.py         # Windows PowerShell
-
-flask run
-```
-
-Visit: `http://127.0.0.1:5000`
-
-#### Option B – Direct Python
+## Running the Application
 
 ```bash
 python app.py
 ```
 
-This uses `debug=True` by default for development.
+Application URL:
 
----
-
-### 6. Database & Dummy Data
-
-The app automatically creates tables on startup.  
-To make the UI meaningful, you can load **dummy data** via a custom CLI command.
-
-#### 6.1. Create / migrate DB
-
-On first run, the SQLite DB (`bluehire.db`) will be created automatically when you start the app.
-
-#### 6.2. Seed dummy data
-
-With your virtual environment active:
-
-```bash
-export FLASK_APP=app.py
-flask seed-db
+```text
+http://127.0.0.1:5000
 ```
 
-What this does:
+---
 
-- Adds employers in **Bengaluru** and **Delhi** with profiles.
-- Adds workers with blue-collar skills such as:
-  - Electrician, Plumber, Driver, Carpenter, Welder, Mason,
-  - Security Guard, Housekeeping, Delivery Boy, AC Technician.
-- Uses Indian cities like **Bengaluru, Delhi, Mysuru, Mumbai, Chennai, Hyderabad, Pune, Kolkata, Jaipur, Ahmedabad** for worker preferences and job locations.
-- Creates sample jobs like:
-  - “Electrician - Residential Projects” (Bengaluru)
-  - “Plumber - Apartment Maintenance” (Mysuru)
-  - “Heavy Vehicle Driver” (Delhi)
-  - “Delivery Boy - E-commerce” (Mumbai)
-  - “Security Guard - Night Shift” (Hyderabad)
+## Major Enhancements Implemented
 
-If data already exists, the command safely skips reseeding.
+Compared to the initial version, the following modules and improvements were implemented:
+
+* AI Worker Recommendation Engine
+* AI Chatbot Assistant
+* Tool Rental Management System
+* Improved Employer Dashboard
+* Improved Worker Dashboard
+* OTP Authentication
+* Voice Assistance
+* Enhanced User Interface
+* Better Search and Filtering
+* Improved Accessibility Features
 
 ---
 
-### 7. Using the App
+## Future Enhancements
 
-#### 7.1. Roles & Dashboards
+* Online Payment Integration
+* Resume Analysis using AI
+* AI Job Recommendation for Workers
+* Mobile Application
+* Real-Time Notifications
+* Cloud Deployment
+* Multi-Language Expansion
 
-- **Worker**
-  - Register with role “Worker”.
-  - Fill your work profile (skills, experience, preferred location).
-  - Use **Find Jobs** (or home page) to search and **Apply**.
-  - See your applications on the **Worker Dashboard**.
+---
+## Project Contributions
 
-- **Employer**
-  - Register with role “Employer”.
-  - Complete your **Company Profile**.
-  - **Post Jobs** and later view **Applications** per job.
+The current version of BlueHire extends the core job portal functionality with several advanced features focused on intelligent recruitment, accessibility, and workforce management.
 
-- **Admin**
-  - Create an admin user manually via a Python shell if needed:
+### Enhancements Implemented
 
-    ```bash
-    python
-    >>> from bluehire import create_app, db
-    >>> from bluehire.models import User
-    >>> app = create_app()
-    >>> app.app_context().push()
-    >>> admin = User(name="Admin", email="admin@bluehire.test", role="admin")
-    >>> admin.set_password("admin123")
-    >>> db.session.add(admin)
-    >>> db.session.commit()
-    ```
+- AI-Based Worker Recommendation System using TF-IDF and Cosine Similarity
+- AI Chatbot Assistant for user guidance and support
+- Tool & Equipment Rental Management Module
+- Enhanced Worker Dashboard
+- Enhanced Employer Dashboard
+- Voice Assistance in English and Hindi
+- Improved User Interface and User Experience
+- Advanced Job Search and Filtering
+- Role-Based Access Control and OTP Authentication
+---
+## Team Members
 
-  - Login as admin and visit `/admin/dashboard`.
+### Project Title
 
-#### 7.2. OTP Login (Demo)
+**BlueHire – AI-Powered Job Portal for Blue-Collar Workers**
 
-1. Go to **“Login with Mobile OTP”**.
-2. Enter a phone number (matching an existing user’s phone for auto-login, or any number for demo).
-3. The app generates an OTP and **displays it in a flash message** (in real deployment, you’d send SMS).
-4. Enter the OTP on the next screen to log in.
+### Developed By
+
+* Arshin Joseph Mathew
+* Naveen Thomas
+* Vasudev K V
+
+### Department
+
+B.Tech Artificial Intelligence & Data Science
+
+### University
+
+APJ Abdul Kalam Technological University (KTU)
 
 ---
 
-### 8. Voice Help & Multilingual
+## License
 
-- Buttons in the header let you toggle language: **EN / हिन्दी**.
-- **Voice Help** button uses `speechSynthesis` in the browser to read a short help message in English or Hindi.
-  - Implemented in `static/js/voice.js`.
-  - No backend dependency; works purely on the client if the browser supports Web Speech API.
-
----
-
-### 9. Development Tips
-
-- To run tests or add new ones, you can add pytest/unittest as needed (not included by default).
-- For real **email/SMS notifications**, replace `print` statements (e.g., when a worker applies to a job) with integration to a provider (Twilio, SendGrid, etc.).
-- For production:
-  - Use a stronger `SECRET_KEY`.
-  - Consider PostgreSQL/MySQL instead of SQLite.
-  - Run via a WSGI server (gunicorn/uwsgi) behind Nginx or similar.
-
----
-
-### 10. License
-
-This project is intended as a learning/demo project for a blue-collar job portal.  
-Add your preferred license here (e.g. MIT) if you plan to open-source it.
-
-
+This project was developed as an academic mini-project for educational and research purposes.
