@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-header bg-primary text-white">
+<h4>{{ worker.name }} - Worker Profile</h4>
+</div>
+
+<div class="card-body">
+
+<p><strong>Email:</strong> {{ worker.email }}</p>
+
+{% if profile %}
+
+<p><strong>Skills:</strong> {{ profile.skills }}</p>
+
+<p><strong>Experience:</strong> {{ profile.experience_years }} years</p>
+
+<p><strong>Preferred Location:</strong> {{ profile.preferred_location }}</p>
+
+<p><strong>Phone:</strong> {{ profile.phone }}</p>
+
+{% else %}
+
+<p>No worker profile information available.</p>
+
+{% endif %}
+
+<a href="{{ url_for('employer.dashboard') }}" class="btn btn-secondary mt-3">
+Back to Dashboard
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
