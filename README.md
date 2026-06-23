@@ -15,11 +15,11 @@ The system enables workers to create professional profiles, search and apply for
 
 ### AI Chatbot Assistant
 
-![AI Chatbot](screenshots/AI_chatbot.png)
+![AI Chatbot](screenshots/Ai_chatbot.png)
 
 ### AI Worker Recommendation System
 
-![AI Recommendation](screenshots/AI_Recommendation.png)
+![AI Recommendation](screenshots/Ai_Recommendation.png)
 
 ### Employer Dashboard
 
